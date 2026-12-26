@@ -75,16 +75,11 @@ int ReedSolomon::run(const uint8_t* data, size_t len, uint8_t* dst) {
       return -1;
     }
 
-    // Count number of corrected errors
+    // Count number of corrected errors, convert and interleave (ignoring parity)
     for (auto j = 0; j < (255 - 32); j++) {
-      if (tmp1[j] != tmp2[j]) {
-        err++;
-      }
-    }
-
-    // Convert and interleave (ignoring parity)
-    for (auto j = 0; j < (255 - 32); j++) {
-      dst[(j * 4) + i] = convToDual_[tmp2[j]];
+      uint8_t v = tmp2[j];
+      err += (tmp1[j] != v);
+      dst[(j * 4) + i] = convToDual_[v];
     }
   }
 
